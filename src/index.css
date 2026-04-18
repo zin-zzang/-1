@@ -1,0 +1,118 @@
+@import url('https://fonts.googleapis.com/css2?family=Outfit:wght@700;800&family=Space+Mono:wght@400;700&family=Noto+Sans+KR:wght@400;500;700&display=swap');
+@import "tailwindcss";
+
+@theme {
+  --color-primary: #1A6B30;
+  --color-accent: #4EBC64;
+  --color-base: #F5F9F0;
+  --color-dark: #0D1F0F;
+  --font-sans: "Pretendard", "Noto Sans KR", ui-sans-serif, system-ui, sans-serif;
+  --font-display: "Outfit", sans-serif;
+  --font-mono: "Space Mono", monospace;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+  body {
+    @apply bg-base text-dark font-sans antialiased overflow-x-hidden;
+  }
+  h1, h2, h3 {
+    @apply font-display font-extrabold tracking-tight;
+  }
+}
+
+@layer utilities {
+  .text-balance {
+    text-wrap: balance;
+  }
+  .vertical-text {
+    writing-mode: vertical-rl;
+    transform: rotate(180deg);
+  }
+}
+
+/* Custom Keyframes for Hero Animation */
+@keyframes flow-in {
+  0% { transform: translate(-100px, 0); opacity: 0; }
+  20% { opacity: 1; }
+  100% { transform: translate(150px, 150px); opacity: 1; }
+}
+
+@keyframes reactor-glow {
+  0%, 100% { filter: drop-shadow(0 0 5px rgba(255, 165, 0, 0.4)); }
+  50% { filter: drop-shadow(0 0 20px rgba(255, 100, 0, 0.8)); }
+}
+
+@keyframes engrave {
+  from { stroke-dashoffset: 1000; }
+  to { stroke-dashoffset: 0; }
+}
+
+@keyframes block-out {
+  0% { transform: translateX(0) scale(0.5); opacity: 0; }
+  20% { opacity: 1; }
+  100% { transform: translateX(180px) scale(1); opacity: 1; }
+}
+
+@keyframes pulse-ring {
+  0% { transform: scale(0.8); opacity: 0.8; }
+  100% { transform: scale(2.5); opacity: 0; }
+}
+
+@keyframes count-up {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.animate-flow-in {
+  animation: flow-in 2s linear infinite;
+}
+
+.animate-reactor-glow {
+  animation: reactor-glow 1.5s infinite ease-in-out;
+}
+
+.animate-engrave {
+  stroke-dasharray: 1000;
+  animation: engrave 2s ease-out forwards;
+}
+
+.animate-block-out {
+  animation: block-out 2s ease-out forwards;
+}
+
+.timeline-pulse-ring {
+  @apply absolute w-full h-full rounded-full border-2 border-accent;
+  animation: pulse-ring 2s infinite;
+}
+
+.engrave-path {
+  stroke-dasharray: 100;
+  stroke-dashoffset: 100;
+  animation: engrave 1.5s ease-in-out forwards;
+}
+
+.line-draw {
+  stroke-dasharray: 1000;
+  stroke-dashoffset: 1000;
+  animation: line-draw-anim 2s ease-out forwards;
+}
+
+@keyframes line-draw-anim {
+  to { stroke-dashoffset: 0; }
+}
+
+/* Tooltip styles for technology section */
+.tech-tooltip {
+  @apply absolute bottom-full left-1/2 -translate-x-1/2 mb-4 p-4 bg-white text-dark rounded-xl shadow-2xl border border-dark/10 w-48 text-center opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-300 z-50;
+}
+.tech-tooltip::after {
+  content: '';
+  @apply absolute top-full left-1/2 -translate-x-1/2 border-8 border-transparent border-t-white;
+}
+
+input[type="radio"]:checked + label {
+  @apply bg-accent text-white border-accent;
+}
